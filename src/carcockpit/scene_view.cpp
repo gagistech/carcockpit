@@ -97,7 +97,7 @@ void scene_view::update(uint32_t dt)
 		camera_position = camera_attractor;
 	}
 
-	this->clear_cache();
+	this->set_dirty();
 }
 
 constexpr auto snap_speed = ruis::real(1.07); // 1 is zero speed
