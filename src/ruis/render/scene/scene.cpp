@@ -21,8 +21,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include "scene.hpp"
 
-#include <cmath>
 #include <chrono>
+#include <cmath>
 
 using namespace ruis::render;
 
@@ -56,11 +56,11 @@ ruis::mat4 camera::get_projection_matrix(ruis::real aspect_ratio)
 	ruis::real half_height = near * std::tan(fovy / 2);
 	projection.set_frustum(
 		-aspect_ratio * half_height, //
-		aspect_ratio * half_height,  //
-		-half_height,                //
-		half_height,                 //
-		near,                        //
-		far                          //
+		aspect_ratio * half_height, //
+		-half_height, //
+		half_height, //
+		near, //
+		far //
 	);
 	return projection;
 }
