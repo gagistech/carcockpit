@@ -21,6 +21,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include "scene.hpp"
 
+#include <cmath>
 #include <chrono>
 
 using namespace ruis::render;
@@ -49,11 +50,17 @@ void scene::update(uint32_t dt)
 ruis::mat4 camera::get_projection_matrix(ruis::real aspect_ratio)
 {
 	auto projection = ruis::mat4().set_identity();
-	projection.set_perspective(
-		fovy, //
-		aspect_ratio,
-		near,
-		far
+	// r4::frustum maps the view to the framework NDC [0,1] cube
+	// (x: left -> 0, y: top -> 0, z: near -> 0), so the widget matrix can map
+	// the projection result to the widget's on-screen region.
+	ruis::real half_height = near * std::tan(fovy / 2);
+	projection.set_frustum(
+		-aspect_ratio * half_height, //
+		aspect_ratio * half_height,  //
+		-half_height,                //
+		half_height,                 //
+		near,                        //
+		far                          //
 	);
 	return projection;
 }

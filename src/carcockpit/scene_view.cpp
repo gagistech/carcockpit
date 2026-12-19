@@ -187,15 +187,13 @@ ruis::event_status scene_view::on_key(const ruis::key_event& e)
 
 void scene_view::render(const ruis::mat4& matrix) const
 {
-	this->widget::render(matrix);
-
-	// The incoming matrix maps this widget's local pixel space to the GL NDC
-	// cube (x, y, z in [-1, 1], y up, z near = -1). The scene camera's
-	// projection matrix (set_perspective) also produces GL NDC directly, so
-	// the viewport matrix is the identity; the widget's on-screen region is
-	// enforced by the scissor rectangle set by the framework.
-	ruis::mat4 viewport_matrix;
-	viewport_matrix.set_identity();
+	// The incoming matrix maps this widget's local pixel space to the widget's
+	// on-screen region in GL NDC. The scene camera's projection (r4::frustum)
+	// produces the framework NDC [0,1] cube, so scaling it by the widget
+	// dimensions turns it into the widget's local pixel space, which the
+	// incoming matrix maps to the widget region.
+	ruis::mat4 viewport_matrix{matrix};
+	viewport_matrix.scale(this->rect().d);
 
 	camera_v->pos = camera_position;
 	camera_v->target = this->params.camera_target;
