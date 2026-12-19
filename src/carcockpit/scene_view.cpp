@@ -189,10 +189,13 @@ void scene_view::render(const ruis::mat4& matrix) const
 {
 	this->widget::render(matrix);
 
-	ruis::mat4 viewport_matrix{matrix};
-	viewport_matrix.scale(this->rect().d / 2);
-	viewport_matrix.translate(1, 1);
-	viewport_matrix.scale(1, -1, -1);
+	// The incoming matrix maps this widget's local pixel space to the GL NDC
+	// cube (x, y, z in [-1, 1], y up, z near = -1). The scene camera's
+	// projection matrix (set_perspective) also produces GL NDC directly, so
+	// the viewport matrix is the identity; the widget's on-screen region is
+	// enforced by the scissor rectangle set by the framework.
+	ruis::mat4 viewport_matrix;
+	viewport_matrix.set_identity();
 
 	camera_v->pos = camera_position;
 	camera_v->target = this->params.camera_target;
